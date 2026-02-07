@@ -1,0 +1,120 @@
+@page "{code?}"
+@model Loraine_Assn2.Pages.ErrorStatusModel
+@{
+    ViewData["Title"] = "Error";
+var statusCode = Model.StatusCode;
+    var errorMessage = "An error occurred";
+  var errorDetails = "";
+    var errorIcon = "bi-exclamation-triangle-fill";
+
+    switch (statusCode)
+    {
+        case 404:
+            errorMessage = "Page Not Found";
+        errorDetails = "The page you are looking for does not exist or has been moved.";
+      errorIcon = "bi-file-earmark-x-fill";
+          break;
+        case 403:
+            errorMessage = "Access Forbidden";
+            errorDetails = "You do not have permission to access this resource.";
+errorIcon = "bi-shield-x-fill";
+    break;
+        case 500:
+            errorMessage = "Internal Server Error";
+  errorDetails = "Something went wrong on our end. Please try again later.";
+            errorIcon = "bi-exclamation-octagon-fill";
+     break;
+   case 401:
+        errorMessage = "Unauthorized";
+     errorDetails = "You need to be logged in to access this page.";
+   errorIcon = "bi-lock-fill";
+       break;
+        default:
+     errorMessage = $"Error {statusCode}";
+            errorDetails = "An unexpected error occurred.";
+     errorIcon = "bi-exclamation-triangle-fill";
+       break;
+    }
+}
+
+<div class="container mt-5 mb-5 pb-5">
+    <div class="row justify-content-center">
+      <div class="col-md-9 col-lg-7">
+            <div class="card border-0 shadow-xl text-center">
+     <div class="card-body p-5">
+    <!-- Error Icon with Animation -->
+                    <div class="error-icon-container mb-4">
+  <div class="error-icon-wrapper mx-auto" style="width: 150px; height: 150px; background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3); animation: pulse 2s infinite;">
+        <i class="bi @errorIcon" style="font-size: 5rem; color: #dc2626;"></i>
+           </div>
+          </div>
+        
+       <!-- Error Code -->
+  <h1 class="display-1 fw-bold mb-3" style="color: #dc2626; text-shadow: 2px 2px 4px rgba(220, 38, 38, 0.2);">
+     @statusCode
+         </h1>
+    
+  <!-- Error Message -->
+       <h2 class="h3 fw-bold mb-3" style="color: #1f2937;">@errorMessage</h2>
+      
+             <!-- Error Details -->
+     <p class="lead text-muted mb-4">@errorDetails</p>
+    
+                    <hr class="my-4" style="width: 80%; margin: 2rem auto;" />
+   
+           <!-- Action Buttons -->
+         <div class="d-grid gap-3 d-md-flex justify-content-md-center mt-4">
+  <a asp-page="/Index" class="btn btn-primary btn-lg px-5">
+         <i class="bi bi-house-fill"></i> Go to Homepage
+                   </a>
+ @if (statusCode == 401 || statusCode == 403)
+   {
+     <a asp-page="/Login" class="btn btn-success btn-lg px-5">
+   <i class="bi bi-box-arrow-in-right"></i> Login
+  </a>
+ }
+     else
+     {
+  <button onclick="history.back()" class="btn btn-secondary btn-lg px-5">
+        <i class="bi bi-arrow-left"></i> Go Back
+     </button>
+         }
+         </div>
+   
+     <!-- Help Text -->
+          <div class="mt-5 p-4" style="background: rgba(59, 130, 246, 0.1); border-radius: 12px; border-left: 4px solid #3b82f6;">
+      <h6 class="fw-bold mb-2" style="color: #1e40af;">
+  <i class="bi bi-info-circle-fill"></i> Need Help?
+     </h6>
+       <p class="mb-0 small text-muted">
+         If you continue to experience issues, please contact our support team or try refreshing the page.
+      </p>
+        </div>
+   </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+   box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+        }
+        50% {
+   transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(239, 68, 68, 0.4);
+     }
+  }
+    
+    .error-icon-wrapper i {
+        animation: shake 2s infinite;
+    }
+    
+    @@keyframes shake {
+        0%, 100% { transform: rotate(0deg); }
+        10%, 30%, 50%, 70%, 90% { transform: rotate(-5deg); }
+        20%, 40%, 60%, 80% { transform: rotate(5deg); }
+    }
+</style>

@@ -1,0 +1,207 @@
+@page
+@model Loraine_Assn2.Pages.HomeModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4 mb-5 pb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-11">
+            <!-- Welcome Header Card -->
+            <div class="card shadow-xl mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="mb-1">
+                            <i class="bi bi-person-circle"></i> Welcome, @Model.User?.FirstName @Model.User?.LastName!
+                        </h2>
+                        <small class="opacity-75">Member Dashboard</small>
+                    </div>
+                    <form method="post" asp-page-handler="Logout" id="logoutForm">
+                        <input type="hidden" id="recaptchaToken" name="recaptchaToken" />
+                        <button type="submit" class="btn btn-danger" id="logoutBtn">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Profile Information Card -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="bi bi-info-circle-fill"></i> Your Profile Information</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="border-start border-primary border-4 ps-3">
+                                <label class="text-muted small fw-bold">
+                                    <i class="bi bi-person-fill"></i> FIRST NAME
+                                </label>
+                                <p class="fs-5 fw-semibold mb-0">@Model.User?.FirstName</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border-start border-primary border-4 ps-3">
+                                <label class="text-muted small fw-bold">
+                                    <i class="bi bi-person-fill"></i> LAST NAME
+                                </label>
+                                <p class="fs-5 fw-semibold mb-0">@Model.User?.LastName</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border-start border-success border-4 ps-3">
+                                <label class="text-muted small fw-bold">
+                                    <i class="bi bi-gender-ambiguous"></i> GENDER
+                                </label>
+                                <p class="fs-5 fw-semibold mb-0">@Model.User?.Gender</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border-start border-success border-4 ps-3">
+                                <label class="text-muted small fw-bold">
+                                    <i class="bi bi-envelope-fill"></i> EMAIL ADDRESS
+                                </label>
+                                <p class="fs-5 fw-semibold mb-0">@Model.User?.Email</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border-start border-info border-4 ps-3">
+                                <label class="text-muted small fw-bold">
+                                    <i class="bi bi-card-text"></i> NRIC (Decrypted)
+                                </label>
+                                <p class="fs-5 fw-semibold mb-0 text-info">@Model.DecryptedNRIC</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border-start border-info border-4 ps-3">
+                                <label class="text-muted small fw-bold">
+                                    <i class="bi bi-calendar-fill"></i> DATE OF BIRTH
+                                </label>
+                                <p class="fs-5 fw-semibold mb-0">@Model.User?.DateOfBirth.ToString("dd MMM yyyy")</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.User?.ResumePath))
+                    {
+                        <hr>
+                        <div class="border-start border-warning border-4 ps-3">
+                            <label class="text-muted small fw-bold">
+                                <i class="bi bi-file-earmark-pdf-fill"></i> RESUME
+                            </label>
+                            <p class="mb-0">
+                                <a href="@Model.User.ResumePath" target="_blank" class="btn btn-warning btn-sm">
+                                    <i class="bi bi-download"></i> Download Resume
+                                </a>
+                            </p>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.DecodedWhoAmI))
+                    {
+                        <hr>
+                        <div class="border-start border-secondary border-4 ps-3">
+                            <label class="text-muted small fw-bold">
+                                <i class="bi bi-chat-text-fill"></i> WHO AM I
+                            </label>
+                            <p class="mb-0">@Model.DecodedWhoAmI</p>
+                        </div>
+                    }
+
+                    <hr>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="alert alert-info mb-0">
+                                <h6 class="alert-heading">
+                                    <i class="bi bi-fingerprint"></i> Session ID
+                                </h6>
+                                <p class="mb-0 small font-monospace">@Model.SessionId</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-success mb-0">
+                                <h6 class="alert-heading">
+                                    <i class="bi bi-clock-history"></i> Session Created
+                                </h6>
+                                <p class="mb-0 small">@Model.SessionCreated</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="d-grid gap-2 d-md-flex">
+                        <a asp-page="/ChangePassword" class="btn btn-warning">
+                            <i class="bi bi-key-fill"></i> Change Password
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Logs Card -->
+            @if (Model.AuditLogs.Any())
+            {
+                <div class="card shadow-lg mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0"><i class="bi bi-activity"></i> Recent Activity Logs</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th><i class="bi bi-flag-fill"></i> Action</th>
+                                        <th><i class="bi bi-text-left"></i> Details</th>
+                                        <th><i class="bi bi-geo-alt-fill"></i> IP Address</th>
+                                        <th><i class="bi bi-clock-fill"></i> Timestamp</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var log in Model.AuditLogs)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="badge bg-primary">@log.Action</span>
+                                            </td>
+                                            <td>@log.Details</td>
+                                            <td><code>@log.IPAddress</code></td>
+                                            <td>
+                                                <small>@log.Timestamp.ToLocalTime().ToString("dd MMM yyyy, HH:mm:ss")</small>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (!string.IsNullOrEmpty(Model.RecaptchaSiteKey) && Model.RecaptchaSiteKey != "your-recaptcha-site-key")
+    {
+        <script src="https://www.google.com/recaptcha/api.js?render=@Model.RecaptchaSiteKey"></script>
+        <script>
+            // reCAPTCHA v3 on logout
+            document.getElementById('logoutForm')?.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const logoutBtn = document.getElementById('logoutBtn');
+                logoutBtn.disabled = true;
+                logoutBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Logging out...';
+
+                grecaptcha.ready(function () {
+                    grecaptcha.execute('@Model.RecaptchaSiteKey', { action: 'logout' }).then(function (token) {
+                        document.getElementById('recaptchaToken').value = token;
+                        document.getElementById('logoutForm').submit();
+                    }).catch(function(error) {
+                        logoutBtn.disabled = false;
+                        logoutBtn.innerHTML = '<i class="bi bi-box-arrow-right"></i> Logout';
+                        alert('reCAPTCHA verification failed. Please try again.');
+                    });
+                });
+            });
+        </script>
+    }
+}

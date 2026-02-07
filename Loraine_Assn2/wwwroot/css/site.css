@@ -1,0 +1,103 @@
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html {
+  font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Compact header */
+header {
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.navbar {
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-brand {
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  margin: 0;
+  padding: 0.5rem 0.75rem !important;
+}
+
+/* Main content */
+main {
+  flex: 1 0 auto;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+/* Compact footer */
+footer {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* Page transition */
+main {
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cards */
+.card {
+  margin-bottom: 1.5rem;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.25rem 0;
+  }
+  
+  main {
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+  }
+}
